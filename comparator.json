@@ -1,0 +1,38 @@
+{
+  "challenge_module": "PalomarWeightedCalderon.Challenge",
+  "solution_module": "PalomarWeightedCalderon.Solution",
+  "theorem_names": [
+    "PalomarPaper.palomar_nonlinear_DN_global_uniqueness",
+    "PalomarPaper.palomar_noncritical_solution",
+    "PalomarPaper.palomar_smooth_noncritical_Dirichlet_datum",
+    "PalomarPaper.palomar_second_variation",
+    "PalomarPaper.palomar_boundary_symbol_in_regular_collar",
+    "PalomarPaper.palomar_cell_periodic_kernel",
+    "PalomarPaper.palomar_cell_periodic_range",
+    "PalomarPaper.palomar_cell_transport_complex_equivalence",
+    "PalomarPaper.palomar_cell_transport_normalized_unique",
+    "PalomarPaper.palomar_cell_transport_local_triple",
+    "PalomarPaper.palomar_finite_approximation",
+    "PalomarPaper.palomar_conjugated_right_inverse",
+    "PalomarPaper.palomar_quadratic_composition",
+    "PalomarPaper.palomar_weighted_green_source",
+    "PalomarPaper.palomar_local_metric_continuation",
+    "PalomarPaper.palomar_local_green_singularity_and_dilation",
+    "PalomarPaper.palomar_local_green_second_jets",
+    "PalomarPaper.palomar_paired_green_hessians",
+    "PalomarPaper.palomar_paired_green_coordinates",
+    "PalomarPaper.palomar_flux_quadratic_global_uniqueness",
+    "PalomarPaper.palomar_boundary_gauge_identity",
+    "PalomarPaper.palomar_overlap_gauge_identity",
+    "PalomarPaper.palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness",
+    "PalomarPaper.palomar_normal_jet_green_comparison",
+    "PalomarPaper.palomar_literal_conjugated_correction_ball_bounds",
+    "PalomarPaper.palomar_closed_finite_nonlinear_corrections"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

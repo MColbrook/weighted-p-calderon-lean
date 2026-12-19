@@ -1,0 +1,238 @@
+version: "v0.4"
+project:
+  name: "Global uniqueness for the weighted p-Calderón problem in Lean 4"
+  description: >-
+    On a smooth bounded connected domain of dimension at least three, the full nonlinear
+    Dirichlet-to-Neumann map determines a smooth positive scalar weight for any fixed known
+    exponent p > 1 with p ≠ 2. The proof constructs smooth real solutions with nonvanishing
+    gradient near any compact set in dimension at least two, for every p > 1. It combines
+    periodic transport and quantitative nonlinear correction estimates with the second variation
+    of the energy, boundary symbols, weighted Green kernels, local metric continuation and gauge
+    rigidity. Further results give uniqueness from the flux and quadratic form at one suitable
+    boundary datum and from finitely many full Dirichlet-to-Neumann germs on a compact class of
+    weights.
+  authors:
+    - "Matthew J. Colbrook"
+  license: "MIT"
+  responsible_maintainers:
+    - "Matthew J. Colbrook"
+classification:
+  arxiv:
+    - "math.AP"
+  msc2020:
+    - "35R30"
+    - "35J92"
+    - "35J70"
+sources:
+  - title: "Global uniqueness for the weighted p-Calderón problem"
+    authors:
+      - "Matthew J. Colbrook"
+    id: "doi:10.5281/zenodo.24017133"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Matthew J. Colbrook checked the Lean statements against the paper. The DOI is the identifier given in the manuscript."
+    author_endorsement: "participated"
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"
+    relationship: "builds-on"
+    note: "Functional analysis, calculus, integration and proof-producing tactics."
+  - id: "https://github.com/alejandro-soto-franco/EllipticPDE/tree/216a5e796a8296878a5fe70b9bb4cfa4d0ea6538"
+    relationship: "builds-on"
+    note: "Sobolev spaces, weak derivatives, cutoffs and variational methods. The dependency uses the lean subdirectory."
+  - id: "https://github.com/lean-dojo/PDEAtlas/tree/5667695a5658fd715b2b0066e961f33fe056b258"
+    relationship: "adapts"
+    note: "Selected PDEAtlas modules ported for Sobolev estimates, traces, elliptic regularity and nonlinear analysis."
+  - id: "https://github.com/catalin-carstea/openai-calderon-lean/tree/606ebcb3305a1780744151f8455e6ab81243e8fc"
+    relationship: "adapts"
+    note: "Selected OpenAI Calderón modules ported for elliptic unique continuation, Green kernels and the local metric argument."
+status:
+  scope: >-
+    The 26 compared declarations cover the 17 named results and two additional correction
+    estimates. The one-dimensional resistance formula and nonuniqueness example are proved in
+    the solution imports, outside this Comparator selection. The admission counts concern the
+    solution. The separate Challenge has one intentional proof placeholder per compared theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT-6"
+      tool_setup: >-
+        Lean 4.35.0 with pinned Mathlib and EllipticPDE, proof-producing tactics, recursive
+        axiom reports, Lean Comparator and independent kernel checking.
+      prompting_notes: >-
+        Translate the mathematical statements faithfully, preserve quantifier order and
+        constants, and reuse existing proofs with attribution.
+  notes: >-
+    Codex generated substantial parts of the Lean definitions, proofs, ports, documentation and
+    checking scripts. Separate AI agents reviewed statement fidelity, proof correctness and
+    clarity. Exact model identifiers for some earlier work and total cost were not recorded.
+fidelity:
+  divergences: >-
+    No known weakening of the named results. Dimensions can be encoded as m + 1 or n + 2.
+    Sobolev boundary data use representatives modulo equality of traces. Local extensions of
+    coefficients are constructed in the proof. The correction is globally C². Its physical wave
+    is smooth in the open domain and satisfies the stated gradient bounds on the transformed
+    closure. No smooth extension across the boundary is claimed. The finite family result
+    concerns whole germs on the big Hölder spaces. Historical priority, physical modelling and
+    the bibliography are outside the formal claims.
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Matthew J. Colbrook"
+    - "OpenAI Codex (AI agents)"
+  notes: >-
+    Matthew J. Colbrook, the author of the paper and the formalization, checked the Lean
+    statements against the paper. Separate Codex AI agents reviewed the mathematical
+    correspondence, proof correctness and clarity, including reviews by agents other than the
+    author of the code under review. They shared parts of the development history. No
+    independent human peer review of the proofs is claimed.
+alignment:
+  namespace: "PalomarPaper"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "PalomarPaper.palomar_nonlinear_DN_global_uniqueness"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Full Sobolev trace data for known p > 1 with p ≠ 2 in dimension n ≥ 3 determine the weight on the closure."
+    - source: "Theorem 1.2"
+      lean: "PalomarPaper.palomar_noncritical_solution"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "A noncritical solution near each compact set for n ≥ 2, p > 1 and a smooth positive weight."
+    - source: "Theorem 1.2 Dirichlet corollary"
+      lean: "PalomarPaper.palomar_smooth_noncritical_Dirichlet_datum"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "One smooth datum with a noncritical solution through the closed domain."
+    - source: "Theorem 2.1"
+      lean: "PalomarPaper.palomar_second_variation"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Two-sided variation of the reduced energy and the minimum over the full admissible affine space, including interior critical points."
+    - source: "Corollary 2.2"
+      lean: "PalomarPaper.palomar_boundary_symbol_in_regular_collar"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Boundary quantization and equality of all homogeneous symbol terms modulo smoothing."
+    - source: "Proposition 3.1"
+      lean: "PalomarPaper.palomar_cell_periodic_kernel"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Complete kernel of the periodic cell operator."
+    - source: "Proposition 3.1"
+      lean: "PalomarPaper.palomar_cell_periodic_range"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Both periodic solvability conditions."
+    - source: "Proposition 3.1"
+      lean: "PalomarPaper.palomar_cell_transport_complex_equivalence"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Equivalence of the coupled slow transport equations and the complex Cauchy–Riemann system."
+    - source: "Proposition 3.1"
+      lean: "PalomarPaper.palomar_cell_transport_normalized_unique"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Normalized unique periodic cell solution."
+    - source: "Proposition 3.1"
+      lean: "PalomarPaper.palomar_cell_transport_local_triple"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Local simultaneous amplitude and phase solution."
+    - source: "Lemma 3.2"
+      lean: "PalomarPaper.palomar_finite_approximation"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Finite approximation at all required orders."
+    - source: "Proposition 3.3"
+      lean: "PalomarPaper.palomar_conjugated_right_inverse"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "A common right inverse with L² and higher Sobolev estimates."
+    - source: "Lemma 3.4"
+      lean: "PalomarPaper.palomar_quadratic_composition"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Sobolev estimates with one derivative of loss for the transformed nonlinearity."
+    - source: "Theorem 4.1"
+      lean: "PalomarPaper.palomar_weighted_green_source"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Canonical weighted interior source and Green kernel."
+    - source: "Theorem 5.1"
+      lean: "PalomarPaper.palomar_local_metric_continuation"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Local metric continuation from matched Green data in harmonic coordinates for n ≥ 3."
+    - source: "Lemma 5.2"
+      lean: "PalomarPaper.palomar_local_green_singularity_and_dilation"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Local fundamental singularity, exact metric factors and scaled derivative convergence."
+    - source: "Lemma 5.3"
+      lean: "PalomarPaper.palomar_local_green_second_jets"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Spanning of the admissible second jets by separated poles."
+    - source: "Corollary 5.4"
+      lean: "PalomarPaper.palomar_paired_green_hessians"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Paired pole-generated Hessian frames."
+    - source: "Corollary 5.4"
+      lean: "PalomarPaper.palomar_paired_green_coordinates"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Paired harmonic coordinates."
+    - source: "Theorem 6.1"
+      lean: "PalomarPaper.palomar_flux_quadratic_global_uniqueness"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Nonlinear flux and full quadratic form at a common datum. Noncriticality for one coefficient."
+    - source: "Lemma 6.2"
+      lean: "PalomarPaper.palomar_boundary_gauge_identity"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Gauge rigidity at a boundary patch."
+    - source: "Lemma 6.2"
+      lean: "PalomarPaper.palomar_overlap_gauge_identity"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Gauge rigidity at the closure of an open overlap."
+    - source: "Corollary 6.3"
+      lean: "PalomarPaper.palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "A common finite family and full C^{2,α} DN germs for a nonempty compact class in the big C^{1,α} topology."
+    - source: "Theorem 4.2"
+      lean: "PalomarPaper.palomar_normal_jet_green_comparison"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "Original inward normal jets, common exterior collar, full coupled inverse and the same Green source response."
+    - source: "Section 3, correction map and ball estimates"
+      lean: "PalomarPaper.palomar_literal_conjugated_correction_ball_bounds"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: "The stated operator estimates imply the quantitative contraction bounds on the same ball."
+    - source: "Section 3, construction of the nonlinear correction"
+      lean: "PalomarPaper.palomar_closed_finite_nonlinear_corrections"
+      module: "PalomarWeightedCalderon.Solution"
+      status: "proved"
+      note: >-
+        The construction gives a C² correction and a smooth interior wave solving the original
+        equation, with a gradient lower bound exp(y₀/h)/(8h) on the transformed closure.
+    - source: "Introduction"
+      lean: "PalomarPaper.palomar_one_dimensional_DN_integral_dependence"
+      module: "PalomarWeightedCalderon.Interval"
+      status: "proved"
+      note: >-
+        The resistance integral determines the full weak DN map. Distinct reflected weights give
+        the same map. This additional interval result lies outside the 26 selected goals.
+acknowledgements: "See ATTRIBUTION.md for the roles of Mathlib, EllipticPDE, PDEAtlas, the OpenAI Calderón formalization and their contributors."

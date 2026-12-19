@@ -1,0 +1,96 @@
+module
+
+public import CappedChartWeightedPositionBounds
+public import FirstLogCompactChartWeightJet
+public import CappedRelativeFluxScale
+
+/-! FIRST-log uniform all-state position derivative bound retaining the literal radial weight, INCLUDING zero state. True compact chart jets + pointwise b/Db budget at E.symm(y), no outside coefficient budget or uniform Hessian. Attributed CappedChartWeightedPositionBounds full actual product/adjoint proof; Codex AI. -/
+@[expose] public noncomputable section
+namespace WeightedCalderon.CriticalRegularity
+open Set Filter TopologicalSpace SobolevSpace.GraphSpace.BoundaryRegularity
+open PDE.Analysis.Operator PDE.Elliptic.Regularity.Quasilinear
+open scoped NNReal ContDiff Topology InnerProductSpace
+set_option autoImplicit false
+set_option maxHeartbeats 14000000
+set_option backward.isDefEq.respectTransparency false
+
+theorem exists_first_log_uniform_capped_chart_weighted_position_bound {n : ℕ} [Fact (0<n)]
+    (E : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)))
+    (hE : ContDiff ℝ 2 (fun x => E x)) (hEi : ContDiff ℝ 2 (fun y => E.symm y))
+    (K : Set (EuclideanSpace ℝ (Fin n))) (hK : IsCompact K) (hKt : K⊆E.target)
+    (J0 J1 : ℝ) (hJ1 : 0≤J1)
+    (p : ℝ) (hp : 1<p) :
+    ∃ C : ℝ,0<C ∧
+      ∀ (b : EuclideanSpace ℝ (Fin n) → ℝ),ContDiff ℝ ∞ b →
+      ∀ ε L : ℝ,0<ε → 0<L →
+      ∀ y∈K,|b (E.symm y)|≤J0 → ‖gradient b (E.symm y)‖≤J1 →
+      ∀ z v : EuclideanSpace ℝ (Fin n),
+        ‖fderiv ℝ (cappedUnshiftedChartFlux E p ε L b) (y,z) (v,0)‖≤
+          C*(cappedGradientBase ε L (chartGradientMap E y z)^((p-2)/2))*
+            ‖chartGradientMap E y z‖*‖v‖ := by
+  have hM := contDiff_chartGradientMap E hE (hEi.of_le (by norm_num))
+  obtain ⟨BM,hBM,hMb⟩ := exists_actual_compact_C1_jet_bound K E.target hK E.open_target hKt
+    (chartGradientMap E) hM.contDiffOn
+  obtain ⟨BS,hBS,hSb⟩ := exists_first_log_compact_chart_weight_jet_bound E
+    (hE.of_le (by norm_num)) hEi K hK hKt J0 J1 hJ1
+  obtain ⟨BR,hBR,hRange⟩ := exists_actual_compact_chart_gradient_range E
+    (hE.of_le (by norm_num)) (hEi.of_le (by norm_num)) K hK hKt
+  let B : ℝ := BM+BS+BR+1
+  let pmax : ℝ := max 1 (p-1)
+  have hpmax : 0<pmax := one_pos.trans_le (le_max_left _ _)
+  have hB : 0<B := by dsimp only [B];linarith
+  have hBM : BM≤B := by dsimp only [B];linarith
+  have hBS' : BS≤B := by dsimp only [B];linarith
+  have hBR' : BR≤B := by dsimp only [B];linarith
+  let C : ℝ := 1+(2*B^2+B^4*pmax)
+  have hC : 0<C := by dsimp only [C];positivity
+  refine ⟨C,hC,?_⟩
+  intro b hb ε L hε hL y hy hb0 hb1 z v
+  have hS := contDiffOn_cappedChartWeight E (hE.of_le (by norm_num)) hEi b
+    (hb.of_le (by simp))
+  let q := chartGradientMap E y z
+  let ρ : ℝ := cappedGradientBase ε L q ^ ((p-2)/2)
+  let F0 : ℝ := ‖cappedRegularizedFlux p 1 ε L q‖
+  have hLp : 0<L := hL
+  have hρ : 0<ρ := Real.rpow_pos_of_pos (cappedGradientBase_pos ε L hε hLp q) _
+  have hJ := hasFDerivAt_cappedRegularizedFlux p 1 ε L hε hLp q
+  have hTnorm : ‖cappedRegularizedTensor p 1 ε L q‖≤ρ*pmax := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hρ.le hpmax.le)
+    intro a
+    simpa only [one_mul] using capped_tensor_apply_relative_norm_le p 1 ε L hp (by norm_num) hε hLp q a
+  have hz : ‖z‖≤B*‖q‖ :=
+    (hRange y hy z).trans (mul_le_mul_of_nonneg_right hBR' (norm_nonneg _))
+  have hF0 : F0=ρ*‖q‖ := by
+    simp only [F0,cappedRegularizedFlux,one_mul,norm_smul,Real.norm_eq_abs]
+    change |ρ| * ‖q‖=ρ*‖q‖
+    rw [abs_of_pos hρ]
+  have hSy := (hS.contDiffAt (E.open_target.mem_nhds (hKt hy))).differentiableAt (by simp)
+  have hn := norm_fderiv_weighted_adjoint_flux_position_le
+    (cappedChartWeight E b) (chartGradientMap E) (cappedRegularizedFlux p 1 ε L)
+    y z v hSy (hM.differentiable_one y) hJ.differentiableAt
+    B F0 (ρ*pmax) hB.le (norm_nonneg _) (mul_nonneg hρ.le hpmax.le)
+    ((hSb b (hb.of_le (by simp)) y hy hb0 hb1).1.trans hBS') ((hSb b (hb.of_le (by simp)) y hy hb0 hb1).2.trans hBS')
+    ((hMb y hy).1.trans hBM) ((hMb y hy).2.trans hBM) le_rfl
+    (by rw [hJ.fderiv];exact hTnorm)
+  have hd := fderiv_weighted_adjoint_flux_position (cappedChartWeight E b) (chartGradientMap E)
+    (cappedRegularizedFlux p 1 ε L) y z v hSy (hM.differentiable_one y) hJ.differentiableAt
+  rw [hJ.fderiv] at hd
+  have heq : fderiv ℝ (cappedUnshiftedChartFlux E p ε L b) (y,z) (v,0)=
+      fderiv ℝ (fun x => cappedChartWeight E b x • (chartGradientMap E x).adjoint
+        (cappedRegularizedFlux p 1 ε L (chartGradientMap E x z))) y v := by
+    rw [capped_chart_joint_position_derivative E hE hEi p ε L hε hLp b hb y z v (hKt hy)]
+    exact hd.symm
+  have hzd := mul_le_mul_of_nonneg_left hz (by positivity : 0≤B^3*(ρ*pmax))
+  have hCross : B^3*(ρ*pmax)*‖z‖≤B^4*pmax*F0 := by
+    rw [hF0]
+    nlinarith only [hzd]
+  have hi : 2*B^2*F0+B^3*(ρ*pmax)*‖z‖≤(2*B^2+B^4*pmax)*F0 := by
+    nlinarith only [hCross]
+  have hiC : (2*B^2+B^4*pmax)*F0≤C*F0 := by
+    dsimp only [C]
+    nlinarith only [norm_nonneg (cappedRegularizedFlux p 1 ε L q)]
+  rw [heq]
+  have hfinal := hn.trans (mul_le_mul_of_nonneg_right (hi.trans hiC) (norm_nonneg v))
+  simpa only [hF0,ρ,q,mul_assoc] using! hfinal
+
+end WeightedCalderon.CriticalRegularity

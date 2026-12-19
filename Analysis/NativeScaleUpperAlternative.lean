@@ -1,0 +1,106 @@
+module
+
+public import NativeInhomogeneousUpperAlternative
+public import NativePredicatePullback
+
+/-!
+# Radius-uniform actual inhomogeneous upper alternative
+
+A positive radius threshold and a strict upper-drop factor precede all
+centres, radii, actual coefficients and actual native weak states. The
+full double-ball equation is genuinely pulled back. Its true load R² f
+is retained; a derived radius bound makes it smaller than the terminal
+height threshold. The lower-set hypothesis uses the literal R^n volume
+factor. No supplied normalized PDE, scaled measure identity or regularity
+conclusion is assumed. Author: Codex AI.
+-/
+
+@[expose] public noncomputable section
+
+namespace WeightedCalderon.CriticalRegularity
+
+open MeasureTheory Set Metric SobolevSpace SobolevSpace.GraphSpace
+open SobolevSpace.GraphSpace.MeanScaling
+open scoped ENNReal Sobolev
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 6000000
+
+theorem exists_scale_uniform_actual_upper_alternative
+    {n : ℕ} [Fact (0 < n)] {q : ENNReal} (hq2 : 2 < q)
+    (hq : q ≤ (if 2 < n then SobolevSpace.Inequalities.pStar n 2 else 4 : NNReal))
+    {α Λ M m k0 : ℝ} (hα : 0 < α) (hΛ : 0 ≤ Λ) (hM : 0 ≤ M) (hm : 0 < m)
+    (hk0 : 0 ≤ k0) (hk01 : k0 < 1) :
+    ∃ R0 τ : ℝ, 0 < R0 ∧ R0 ≤ 1 ∧ k0 < τ ∧ τ < 1 ∧
+      ∀ (z : EuclideanSpace ℝ (Fin n)) (R : ℝ),0 < R → R ≤ R0 →
+      ∀ [hPhys : SobolevSpace.Boundary.C1ExtensionAtlas n (ball z (R*2))],
+      ∀ A D : Fin n → Fin n → DerivLp n ∞ (ball z (R*2)),
+      (∀ i j,‖D i j‖ ≤ Λ) → AEUniformlyElliptic D α →
+      ∀ (f : DerivLp n 2 (ball z (R*2))) (u : WkpSpaceOn n 1 2 (ball z (R*2))),
+      IsInteriorWeakDivergenceSolution A f u →
+      (∀ᵐ x ∂domainMeasure n (ball z (R*2)),‖f x‖ ≤ M) →
+      (∀ᵐ x ∂domainMeasure n (ball z (R*2)),wkpBaseCoordinateCLM u x ≤ 1) →
+      m*R^n ≤ (volume.restrict (ball z R)).real {x | wkpBaseCoordinateCLM u x ≤ k0} →
+      (∀ i j,∀ᵐ x ∂domainMeasure n (ball z (R*2)),
+        k0 < wkpBaseCoordinateCLM u x → A i j x=D i j x) →
+      ∀ᵐ x ∂volume.restrict (ball z (R/2)),wkpBaseCoordinateCLM u x ≤ τ := by
+  let E := EuclideanSpace ℝ (Fin n)
+  letI : SobolevSpace.Boundary.C1ExtensionAtlas n (ball (0 : E) 2) :=
+    Classical.choice (SobolevSpace.Boundary.nonempty_c1ExtensionAtlas_ball (0 : E) (by norm_num))
+  obtain ⟨δ,τ,hδ,hδ1,hkτ,hτ1,hAlternative⟩ :=
+    exists_actual_inhomogeneous_upper_alternative hq2 hq hα hΛ hm hk0 hk01
+  let R0 := min 1 (δ/(M+1))
+  have hR0 : 0 < R0 := lt_min zero_lt_one (div_pos hδ (by linarith))
+  refine ⟨R0,τ,hR0,min_le_left _ _,hkτ,hτ1,?_⟩
+  intro z R hR hRR0 hPhys A D hDnorm hDell f u hu hf hupper hlower hmatch
+  have hR1 : R ≤ 1 := hRR0.trans (min_le_left _ _)
+  have hRδ : R ≤ δ/(M+1) := hRR0.trans (min_le_right _ _)
+  have hRM : R*(M+1) ≤ δ := (le_div_iff₀ (by linarith)).mp hRδ
+  have hRR : R^2 ≤ R := by nlinarith only [hR.le,hR1]
+  have hR2M : R^2*M ≤ δ :=
+    (mul_le_mul_of_nonneg_right hRR hM).trans
+      ((mul_le_mul_of_nonneg_left (by linarith : M ≤ M+1) hR.le).trans hRM)
+  let A' (i j : Fin n) := nativeBallTopPullback z hR 2 (A i j)
+  have hA'rep := fun i j => nativeBallTopPullback_ae z hR 2 (A i j)
+  obtain ⟨D',hD'ell,hD'norm,hD'rep⟩ := exists_scaledBallCoefficientPullback z hR 2 D hDell hDnorm
+  obtain ⟨v,hvbase,hvder⟩ := exists_scaledBallSobolevPullback z hR 2 u
+  obtain ⟨g,hg,hgb⟩ := exists_scaledBallLoadPullback z hR 2 f hf
+  have heq := isInteriorWeakDivergenceSolution_of_scaledBall_forcing z hR 2 A f u hu
+    A' g v hA'rep hg hvder
+  have hgδ : ∀ᵐ y ∂domainMeasure n (ball (0 : E) 2),‖g y‖ ≤ δ :=
+    hgb.mono (fun _ hx => hx.trans hR2M)
+  have hvUpper : ∀ᵐ y ∂domainMeasure n (ball (0 : E) 2),wkpBaseCoordinateCLM v y ≤ 1 := by
+    have hh := (ae_comp_ballHomeomorph_iff z hR 2 _).mpr hupper
+    filter_upwards [hvbase,hh] with y hy huy
+    exact hy.trans_le huy
+  have hvMatch (i j : Fin n) : ∀ᵐ y ∂domainMeasure n (ball (0 : E) 2),
+      k0 < wkpBaseCoordinateCLM v y → A' i j y=D' i j y := by
+    have hcomp := (ae_comp_ballHomeomorph_iff z hR 2 _).mpr (hmatch i j)
+    filter_upwards [hA'rep i j,hD'rep i j,hvbase,hcomp] with y hay hdy hvy hm hpos
+    have hposx : k0 < wkpBaseCoordinateCLM u (ballHomeomorph z hR y) := by rwa [hvy] at hpos
+    exact hay.trans ((hm hposx).trans hdy.symm)
+  have h12 : ball (0 : E) 1 ⊆ ball 0 2 := ball_subset_ball (by norm_num)
+  have hrep1 := hvbase.filter_mono (ae_mono (Measure.restrict_mono h12 le_rfl))
+  have hmeasure := native_scaledBall_predicate_real_measure z hR 1
+    (wkpBaseCoordinateCLM u) (wkpBaseCoordinateCLM v) (fun t : ℝ => t ≤ k0)
+    measurableSet_Iic (Lp.stronglyMeasurable _).measurable hrep1
+  rw [mul_one] at hmeasure
+  have hvLower : m ≤ (volume.restrict (ball (0 : E) 1)).real {x | wkpBaseCoordinateCLM v x ≤ k0} := by
+    calc
+      m = (R^n)⁻¹*(m*R^n) := by field_simp [pow_ne_zero n hR.ne']
+      _ ≤ (R^n)⁻¹*(volume.restrict (ball z R)).real {x | wkpBaseCoordinateCLM u x ≤ k0} :=
+        mul_le_mul_of_nonneg_left hlower (inv_nonneg.mpr (pow_nonneg hR.le n))
+      _ = _ := hmeasure.symm
+  have hUnit := hAlternative A' D' hD'norm hD'ell g v heq hgδ hvUpper hvLower hvMatch
+  have hrepHalf := hvbase.filter_mono (ae_mono (Measure.restrict_mono
+    (ball_subset_ball (by norm_num : (1/2 : ℝ) ≤ 2)) le_rfl))
+  have hComp : ∀ᵐ y ∂volume.restrict (ball (0 : E) (1/2)),
+      wkpBaseCoordinateCLM u (ballHomeomorph z hR y) ≤ τ := by
+    filter_upwards [hUnit,hrepHalf] with y hy hrep
+    rwa [hrep] at hy
+  have hFinal := (ae_comp_ballHomeomorph_iff z hR (1/2) (fun x => wkpBaseCoordinateCLM u x ≤ τ)).mp hComp
+  simpa only [show R*(1/2)=R/2 by ring] using hFinal
+
+
+end WeightedCalderon.CriticalRegularity

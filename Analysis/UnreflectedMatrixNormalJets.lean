@@ -1,0 +1,52 @@
+module
+public import MatrixNormalCurveConvention
+import Mathlib.Tactic
+
+/-! Actual UNREFLECTED native lower-halfspace matrix normal jets. The already
+proved local normal-curve identity and actual continuous-linear entry
+projections remove any assumed native-convention certificate. This matches the
+positive inward height convention of the actual paired physical collars.
+Reuse: MatrixNormalCurveConvention and LowerHalfspaceNormalCurve, including
+the attributed pinned OpenAICalderon transverse derivative argument
+(BSD-3-Clause), Mathlib Apache-2.0.
+Assembly: Codex AI. -/
+@[expose] public noncomputable section
+namespace WeightedCalderon.InterfaceGluing
+open Set Filter CalderonN Matrix
+open scoped ContDiff Topology Matrix Matrix.Norms.Elementwise
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+theorem matrix_lower_normal_jets_eq_of_curve_entries
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    {n : ℕ} (D : Set (P × ℝ)) (hD : IsOpen D)
+    (A₁ A₂ : P × ℝ → Matrix (Fin n) (Fin n) ℝ)
+    (hA₁ : ContDiffOn ℝ ∞ A₁ D) (hA₂ : ContDiffOn ℝ ∞ A₂ D)
+    (O : Set P) (hOD : O ×ˢ ({0} : Set ℝ) ⊆ D)
+    (hEntry : ∀ (k : ℕ) (p : P),p ∈ O → ∀ i j,
+      iteratedDeriv k (fun t => A₁ (p,t) i j) 0 =
+        iteratedDeriv k (fun t => A₂ (p,t) i j) 0) :
+    ∀ (k : ℕ) (p : P),p ∈ O →
+      iteratedFDerivWithin ℝ k A₁ (lowerHalfSpace P) (p,0) (fun _ => (0,1)) =
+        iteratedFDerivWithin ℝ k A₂ (lowerHalfSpace P) (p,0) (fun _ => (0,1)) := by
+  intro k p hp
+  have hpD : (p,(0 : ℝ)) ∈ D := hOD ⟨hp,mem_singleton 0⟩
+  have hLine : ContDiff ℝ ∞ (fun t : ℝ => (p,t)) :=
+    contDiff_const.prodMk contDiff_id
+  have h₁ : ContDiffAt ℝ ∞ (fun t : ℝ => A₁ (p,t)) 0 :=
+    (hA₁.contDiffAt (hD.mem_nhds hpD)).comp 0 hLine.contDiffAt
+  have h₂ : ContDiffAt ℝ ∞ (fun t : ℝ => A₂ (p,t)) 0 :=
+    (hA₂.contDiffAt (hD.mem_nhds hpD)).comp 0 hLine.contDiffAt
+  have hCurve : iteratedDeriv k (fun t => A₁ (p,t)) 0 =
+      iteratedDeriv k (fun t => A₂ (p,t)) 0 := by
+    ext i j
+    rw [iteratedDeriv_matrix_entry _ h₁ k i j,
+      iteratedDeriv_matrix_entry _ h₂ k i j]
+    exact hEntry k p hp i j
+  rw [lower_normal_within_eq_iteratedDeriv D hD A₁ hA₁ p hpD k,
+    lower_normal_within_eq_iteratedDeriv D hD A₂ hA₂ p hpD k,hCurve]
+
+end WeightedCalderon.InterfaceGluing

@@ -1,0 +1,91 @@
+/-
+Copyright (c) 2026 PDEAtlas Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PDEAtlas Team
+-/
+
+module
+
+public import RadialCoefficientGradientEnergy
+public import PDE.Elliptic.Regularity.Interior.Schauder.Variable.Restriction
+
+/-! Actual restricted radial comparison from Variable/LocalEnergy.lean.
+Adapted by Codex AI from the indicated pinned PDEAtlas proof, Apache-2.0.
+Actual radial oscillation bounds replace pairwise Holder hypotheses;
+the actual all-H10-test equation, constructed comparison and genuine weak
+gradient remain. This is not a boundary regularity certificate. -/
+
+@[expose] public noncomputable section
+
+open MeasureTheory Set Metric SobolevSpace
+open scoped Sobolev ENNReal NNReal InnerProductSpace
+
+namespace WeightedCalderon.CriticalRegularity
+open SobolevSpace.GraphSpace
+
+set_option autoImplicit false
+set_option maxHeartbeats 12000000
+set_option backward.isDefEq.respectTransparency false
+
+variable {n : ℕ} [Fact (0 < n)]
+
+
+theorem exists_local_gradient_mean_energy_of_radial_coefficients
+    {q : ℝ≥0∞} (hq2 : 2 < q)
+    (hq : q ≤ (if 2 < n then Inequalities.pStar n 2 else 4 : ℝ≥0)) {α Λ : ℝ}
+    (hα : 0 < α) (hΛ : 0 ≤ Λ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ {Ω : Set ℝ^n}, IsOpen Ω →
+      ∀ (a : Fin n → Fin n → DerivLp n ∞ Ω)
+        (A : Fin n → Fin n → ℝ^n → ℝ) (δA δF : ℝ),
+        (∀ i j, (a i j : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] A i j) →
+      ∀ (u : H¹(Ω)) (F : Fin n → DerivLp n 2 Ω) (f : Fin n → ℝ^n → ℝ),
+        (∀ i, (F i : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] f i) →
+        (∀ v : H¹₀(Ω),
+          interiorVariableCoeffForm (multiplicationCoefficientOperator a) u v =
+            ∑ i, ⟪F i, derivCoordCLM i v⟫_ℝ) →
+      ∀ (z : ℝ^n) (R : ℝ), 0 < R → ball z R ⊆ Ω →
+        0 ≤ δA → 0 ≤ δF →
+        (∀ i j, ∀ x ∈ ball z R, ‖A i j x - A i j z‖ ≤ δA) →
+        (∀ i, ∀ x ∈ ball z R, ‖f i x - f i z‖ ≤ δF) →
+        (∀ i j, ‖A i j z‖ ≤ Λ) →
+        (∀ ξ : Fin n → ℝ,
+          α * ∑ i, ξ i * ξ i ≤ ∑ i, ∑ j, A i j z * ξ j * ξ i) →
+      ∀ (r : ℝ), 0 < r → r ≤ R / 4 →
+        (∑ i, ⨍ x in ball z r, ‖wkpCoordinateCLM (singleDerivIndex n i) u x‖ ^ 2) ≤
+        4 * C * (∑ i, ⨍ x in ball z R,
+          ‖wkpCoordinateCLM (singleDerivIndex n i) u x‖ ^ 2) +
+        n * (2 * (R / r) ^ n + 4 * C) *
+          ((2 * n * (δF) ^ 2 +
+            2 * (n : ℝ) ^ 2 * (δA) ^ 2 *
+              (∑ j, ⨍ x in ball z R,
+                ‖wkpCoordinateCLM (singleDerivIndex n j) u x‖ ^ 2)) / α ^ 2) := by
+  obtain ⟨C, hC, henergy⟩ :=
+    exists_gradient_mean_energy_of_radial_coefficients hq2 hq hα hΛ
+  refine ⟨C, hC, ?_⟩
+  intro Ω hΩ a A δA δF hrep u F f hF hu z R hR hsub hδA hδF hA hf hAz hell r hr hrR
+  let U : H¹(ball z R) := restrictCLM isOpen_ball.measurableSet hsub u
+  let b (i j : Fin n) := restrictDerivLp hsub (a i j)
+  let G (i : Fin n) := restrictDerivLp hsub (F i)
+  have hb (i j : Fin n) : (b i j : ℝ^n → ℝ) =ᵐ[domainMeasure n (ball z R)] A i j :=
+    (restrictDerivLp_apply_ae hsub (a i j)).trans
+      ((hrep i j).filter_mono (ae_mono (domainMeasure_le hsub)))
+  have hG (i : Fin n) : (G i : ℝ^n → ℝ) =ᵐ[domainMeasure n (ball z R)] f i :=
+    (restrictDerivLp_apply_ae hsub (F i)).trans
+      ((hF i).filter_mono (ae_mono (domainMeasure_le hsub)))
+  have h := henergy z R hR b A δA δF hδA hδF hA hb hAz hell
+    U G f hf hG
+    (interiorVariableCoeffForm_eq_divergence_restrict hΩ isOpen_ball hsub a u F hu)
+    r hr hrR
+  have hav (s : ℝ) (hs : s ≤ R) (i : Fin n) :
+      (⨍ x in ball z s, ‖wkpCoordinateCLM (singleDerivIndex n i) U x‖ ^ 2) =
+        ⨍ x in ball z s, ‖wkpCoordinateCLM (singleDerivIndex n i) u x‖ ^ 2 :=
+    setAverage_comp_gradient_restrict isOpen_ball.measurableSet hsub u i
+      (ball_subset_ball hs) (fun t ↦ ‖t‖ ^ 2)
+  rw [show (volume.real (ball z R))⁻¹ *
+      ∑ j, ‖wkpCoordinateCLM (singleDerivIndex n j) U‖ ^ 2 =
+      ∑ j, ⨍ x in ball z R, ‖wkpCoordinateCLM (singleDerivIndex n j) u x‖ ^ 2 from
+    normalized_gradient_energy_restrict u hsub] at h
+  simpa only [hav r (by linarith), hav R le_rfl] using h
+
+end WeightedCalderon.CriticalRegularity
