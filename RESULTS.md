@@ -40,18 +40,28 @@ Every declaration below is in the namespace `PalomarPaper` and is proved in [Sol
 | Proposition 3.1 | Periodic cell kernel and range, complex transport equivalence, normalized uniqueness and local simultaneous amplitude/phase/cell solution. | `palomar_cell_periodic_kernel`<br>`palomar_cell_periodic_range`<br>`palomar_cell_transport_complex_equivalence`<br>`palomar_cell_transport_normalized_unique`<br>`palomar_cell_transport_local_triple` |
 | Lemma 3.2 | Finite approximation of arbitrary order, $O(h^{M+1})$ normalized residual at every fixed scaled derivative order, and a positive normalized-gradient floor. | `palomar_finite_approximation` |
 | Proposition 3.3 | A real conjugated right inverse on nested coordinate domains, with $C/(h\sqrt{K_c})$ $L^2$ control and interior $H_h^s\to H_h^{s+2}$ control of order $h^{-1}$. | `palomar_conjugated_right_inverse` |
-| Lemma 3.4 | Quadratic composition difference estimate on $\mathbb R^n$ for integer $m>n/2$, $0<\delta\le1$, smooth coefficients with derivative bounds through order $2m+2$, and vector inputs whose combined $L^\infty$ norm is at most $\delta$. | `palomar_quadratic_composition` |
+| Lemma 3.4 | Quadratic composition difference estimate in the same $H^m$ order as the vector inputs on $\mathbb R^n$, for $n\ge2$ and integer $m>n/2$, $0<\delta\le1$, smooth coefficients with derivative bounds through order $2m+2$, and vector inputs whose combined $L^\infty$ norm is at most $\delta$. | `palomar_quadratic_composition` |
 | Theorem 4.1 | Compactly supported $L^2$ sources on boundary-accessible regular components determine unique global form elements, local $H^1$ representatives and symmetric Green kernels with both source identities. | `palomar_weighted_green_source` |
 | Theorem 4.2 | Equal bounded boundary quadratic forms and matching original inward normal metric jets give a common exterior collar, equal exterior source responses and equal extended Green kernels there. | `palomar_normal_jet_green_comparison` |
 | Theorem 5.1 | In dimension $n\ge3$, smooth positive definite metrics in common harmonic coordinates continue across a smooth interface when the metrics and their two-variable local Green kernels agree on the known side. | `palomar_local_metric_continuation` |
 | Lemma 5.2 | Local Green singularity, smooth difference from a local Dirichlet kernel, and the exact dilation law. Uniform separated rescaled derivative bounds use $n\ge3$. | `palomar_local_green_singularity_and_dilation` |
-| Lemma 5.3 | In dimension $n\ge2$, poles in a nonempty open set separated from the observation point span exactly the admissible second jets. Finitely many poles suffice. | `palomar_local_green_second_jets` |
+| Lemma 5.3 | In dimension $n\ge2$, under the connectedness and nested ball hypotheses detailed below, poles in a nonempty open set separated from the observation point span exactly the admissible second jets. Finitely many poles suffice. | `palomar_local_green_second_jets` |
 | Corollary 5.4 | Matched local Green functions give paired harmonic Hessian frames and paired harmonic coordinates under the continuation hypotheses. | `palomar_paired_green_hessians`<br>`palomar_paired_green_coordinates` |
 | Theorem 6.1 | Uniqueness from one nonlinear flux and the full quadratic form, with noncriticality assumed for one background. | `palomar_flux_quadratic_global_uniqueness` |
 | Lemma 6.2 | Local gauge removal at a boundary patch with matching Dirichlet/flux data, and at the closure of an open overlap where the fields already agree. | `palomar_boundary_gauge_identity`<br>`palomar_overlap_gauge_identity` |
 | Corollary 6.3 | A finite family of noncritical backgrounds with a uniform gradient floor for a compact coefficient class, and uniqueness from full big-Hölder DN germs. | `palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness` |
 
 The argument proceeds from the noncritical construction and second variation through boundary symbols, accessible Green kernels, metric continuation and gauge removal. Proposition 3.1 includes the coupled Cauchy–Riemann transport equation, with the weighted moments and the factor $-1/(\pi p)$ fixed by the chosen profile normalization.
+
+In Lemma 3.4, write $Q_C$ for Lean's `quadraticReaction`. The difference $Q_C(U)-Q_C(V)$ belongs to $H^m(\mathbb R^n;\mathbb R^n)$, the same Sobolev space as the vector inputs $U$ and $V$. Its tame bound combines their $H^m$ and $L^\infty$ norms. The one-derivative loss in the transformed PDE occurs in the separate step of applying a spatial derivative to this vector nonlinearity, giving an $H^{m-1}$ estimate.
+
+For Lemma 5.3, the ambient set $S\subset\mathbb R^n$ is open and connected, the metric is smooth and positive definite on $S$, and the kernel and distribution satisfy the stated `MetricGreenData` hypotheses. There are centers $c_{\mathrm{in}},c_{\mathrm{out}}$ and radii $r,R>0$ such that
+$$
+\overline{B(c_{\mathrm{in}},r)}\subset B(c_{\mathrm{out}},R),
+\qquad
+\overline{B(c_{\mathrm{out}},R)}\subset S.
+$$
+The observation point $P$ lies in $B(c_{\mathrm{in}},r)$. The pole set $U$ is nonempty and open, satisfies $U\subset B(c_{\mathrm{in}},r)$, and has $P\notin\overline U$. Thus both the observation point and all poles are in this common inner ball, compactly nested inside the outer ball in $S$. These are the local geometry and separation assumptions of the selected theorem.
 
 ## The interval assertion
 
@@ -71,7 +81,21 @@ The distinct globally smooth positive weights $\gamma_1(t)=e^t$ and $\gamma_2(t)
 The two additional comparison goals describe the contraction estimate and the correction it produces.
 
 - `PalomarPaper.palomar_literal_conjugated_correction_ball_bounds` concerns the composition $T(v)=-R(S(f+N(M(Ev))))$. Under its stated operator-norm, smallness and quadratic difference hypotheses, it proves the quantitative Lipschitz bound, contraction factor at most $1/2$, and invariance of the same closed ball. Those hypotheses are explicit auxiliary estimates.
-- `PalomarPaper.palomar_closed_finite_nonlinear_corrections` constructs the finite profile, coordinate diffeomorphism and correction for the original equation. For admissible Sobolev orders and remainder order $M>1+d/2$ in physical dimension $d\ge2$, the gradient error is bounded by $C h^{M-d/2}$. At each transformed point of the closed inner domain, the physical gradient is strictly greater than $e^{y_0/h}/(8h)$.
+- `PalomarPaper.palomar_closed_finite_nonlinear_corrections` constructs the finite profile, coordinate diffeomorphism and correction for the original equation. For admissible Sobolev orders and remainder order $M>1+d/2$ in physical dimension $d\ge2$, it gives normalized gradient estimates and a separate physical gradient lower bound, as specified below.
+
+Write $y=\Phi(x)$ for the flattening coordinates and $Z_h(y)=r(y)e_0+h\nabla_y r(y)$ (`relativeCorrectionGradient` in Lean). On the transformed closure $\overline D$, the two bounds are
+$$
+\|Z_h(y)\|\le C h^{M-d/2},
+\qquad
+\|(D\Phi(\Phi^{-1}y))^*Z_h(y)\|\le C h^{M-d/2}.
+$$
+These are normalized gradient estimates. If $u_{\mathrm{app}}$ is the finite approximation before adding the correction, then $u(x)-u_{\mathrm{app}}(x)=e^{y_0/h}r(y)$. The chain rule gives the physical gradient difference
+$$
+\nabla u(x)-\nabla u_{\mathrm{app}}(x)
+=\frac{e^{y_0/h}}{h}(D\Phi(x))^*Z_h(y),
+\qquad x=\Phi^{-1}(y),
+$$
+and hence its norm is at most $(e^{y_0/h}/h)C h^{M-d/2}$ on that closure. The separately stated lower bound $\|\nabla u(\Phi^{-1}y)\|>e^{y_0/h}/(8h)$ is for the physical gradient itself.
 
 The correction $r$ in the latter result is globally $C^2$. The composed physical wave is $C^\infty$ on the inverse-flattened **open** domain and solves both the classical and weak equations there. The sharp estimates hold on the transformed closure. Smoothness across that boundary is not asserted.
 

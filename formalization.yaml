@@ -160,7 +160,11 @@ alignment:
       lean: "PalomarPaper.palomar_quadratic_composition"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Sobolev estimates with one derivative of loss for the transformed nonlinearity."
+      note: >-
+        The difference of two quadratic vector compositions is bounded in the same H^m Sobolev
+        order as the vector inputs, using their H^m and L-infinity norms. The one-derivative
+        loss in the transformed PDE occurs when a spatial derivative is subsequently applied
+        to this vector nonlinearity.
     - source: "Theorem 4.1"
       lean: "PalomarPaper.palomar_weighted_green_source"
       module: "PalomarWeightedCalderon.Solution"
@@ -180,7 +184,12 @@ alignment:
       lean: "PalomarPaper.palomar_local_green_second_jets"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Spanning of the admissible second jets by separated poles."
+      note: >-
+        In dimension at least two, Green poles span the admissible second jets on a connected
+        ambient open set, with a smooth positive definite metric and the stated Green data.
+        The observation point and the nonempty open pole set lie in one inner ball whose
+        closure is contained in an outer ball with closure inside the ambient set; the
+        observation point is outside the closure of the pole set.
     - source: "Corollary 5.4"
       lean: "PalomarPaper.palomar_paired_green_hessians"
       module: "PalomarWeightedCalderon.Solution"
@@ -227,7 +236,11 @@ alignment:
       status: "proved"
       note: >-
         The construction gives a C² correction and a smooth interior wave solving the original
-        equation, with a gradient lower bound exp(y₀/h)/(8h) on the transformed closure.
+        equation. On the transformed closure, both the normalized correction gradient
+        r e₀ + h grad r and its image under the adjoint coordinate Jacobian are bounded by
+        C h^(M-d/2). The physical gradient difference from the finite approximation has the
+        additional factor exp(y₀/h)/h. The physical wave has the separate gradient lower bound
+        exp(y₀/h)/(8h) there.
     - source: "Introduction"
       lean: "PalomarPaper.palomar_one_dimensional_DN_integral_dependence"
       module: "PalomarWeightedCalderon.Interval"
