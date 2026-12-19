@@ -37,13 +37,13 @@ In dimension one, the full DN map depends only on the resistance integral. The d
 
 ## Building and inspecting the proof
 
-Use the [pinned toolchain](lean-toolchain), Lean 4.35.0 with Lake 5.0.0-src+eb6cafb, and the committed [manifest](lake-manifest.json). The manifest locks Mathlib, EllipticPDE and their transitive dependencies. Run these commands from the repository root with Lean and Lake managed by elan.
+Use the [pinned toolchain](lean-toolchain), Lean 4.35.0 with Lake 5.0.0-src+eb6cafb, and the committed [manifest](lake-manifest.json). The manifest locks Mathlib and its transitive dependencies. EllipticPDE is a [contained dependency](vendor/EllipticPDE/README.md) copied from its recorded upstream revision. Run these commands from the repository root with Lean and Lake managed by elan.
 
 ```sh
 lean --version
 lake --version
 lake exe cache get
-lake build +PalomarWeightedCalderon.Solution:olean
+lake build PalomarWeightedCalderon.Solution
 lake env lean PalomarWeightedCalderon/AxiomReport.lean
 ```
 

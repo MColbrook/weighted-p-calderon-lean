@@ -9,7 +9,7 @@ The [MIT license](LICENSE) covers the project's original contributions. Reused c
 | Source | Pinned revision | Credit and terms |
 | --- | --- | --- |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` | Mathlib contributors (Apache-2.0). Calculus, real powers, integration, Sobolev and Hilbert-space infrastructure, and proof-producing tactics are reused. |
-| EllipticPDE | `216a5e796a8296878a5fe70b9bb4cfa4d0ea6538`, `lean/` | Alejandro Jose Soto Franco and Kobe Marshall-Stevens, [Apache-2.0](vendor/EllipticPDE/LICENSE), with the separate [harfe MIT fixed-point notice](vendor/EllipticPDE/LICENSE-fixed-point-theorems). |
+| EllipticPDE | `216a5e796a8296878a5fe70b9bb4cfa4d0ea6538`, `lean/` | Alejandro Jose Soto Franco and Kobe Marshall-Stevens, [Apache-2.0](vendor/EllipticPDE/LICENSE), with the separate [harfe MIT fixed-point notice](vendor/EllipticPDE/LICENSE-fixed-point-theorems). The 262 library source files are copied unchanged into [a contained package](vendor/EllipticPDE/README.md). |
 | PDEAtlas selected ports | `5667695a5658fd715b2b0066e961f33fe056b258` | PDEAtlas Team, [Apache-2.0](vendor/PDEAtlas/LICENSE) and [NOTICE](vendor/PDEAtlas/NOTICE). There are 963 selected `ports/PDE/` files. The 42 modules excepted by that NOTICE are absent from this selection. |
 | OpenAI Calderón formal proof release | `606ebcb3305a1780744151f8455e6ab81243e8fc` | Cătălin I. Cârstea and Lauri Oksanen, [BSD-3-Clause](vendor/OpenAICalderon/LICENSE), subject to the retained embedded notices. The `ports/Proof/` tree contains 1,374 selected files and one project compatibility module. |
 

@@ -9,9 +9,7 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[require]]
 name = "EllipticPdes"
-git = "https://github.com/alejandro-soto-franco/EllipticPDE.git"
-rev = "216a5e796a8296878a5fe70b9bb4cfa4d0ea6538"
-subDir = "lean"
+path = "vendor/EllipticPDE/lean"
 
 [[lean_lib]]
 name = "PalomarWeightedCalderon"

@@ -38,7 +38,7 @@ related_formalizations:
     note: "Functional analysis, calculus, integration and proof-producing tactics."
   - id: "https://github.com/alejandro-soto-franco/EllipticPDE/tree/216a5e796a8296878a5fe70b9bb4cfa4d0ea6538"
     relationship: "builds-on"
-    note: "Sobolev spaces, weak derivatives, cutoffs and variational methods. The dependency uses the lean subdirectory."
+    note: "Sobolev spaces, weak derivatives, cutoffs and variational methods. The library sources are vendored unchanged as a contained path dependency under vendor/EllipticPDE/lean."
   - id: "https://github.com/lean-dojo/PDEAtlas/tree/5667695a5658fd715b2b0066e961f33fe056b258"
     relationship: "adapts"
     note: "Selected PDEAtlas modules ported for Sobolev estimates, traces, elliptic regularity and nonlinear analysis."
