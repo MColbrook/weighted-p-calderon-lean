@@ -243,9 +243,10 @@ alignment:
         entire boundary and smooth on their respective boundary-accessible regular regions.
         The same full weighted variational boundary form (localization factor one) must
         represent both backgrounds. Matching inward normal metric jets in a chosen original
-        normal family then give a common exterior collar, identified full coupled source
-        responses and Green kernels extending to those regular regions and agreeing at
-        corresponding exterior point pairs off the diagonal.
+        normal family then give a common exterior collar and a full coupled source operator
+        for each background. For corresponding exterior loads, the exterior solution components
+        agree under the collar identification. The Green kernels extend to the respective
+        regular regions and agree at corresponding exterior point pairs off the diagonal.
     - source: "Section 3, correction map and ball estimates"
       lean: "PalomarPaper.palomar_literal_conjugated_correction_ball_bounds"
       module: "PalomarWeightedCalderon.Solution"
