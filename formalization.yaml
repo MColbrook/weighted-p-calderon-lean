@@ -2,15 +2,15 @@ version: "v0.4"
 project:
   name: "Global uniqueness for the weighted p-Calderón problem in Lean 4"
   description: >-
-    On a smooth bounded connected domain of dimension at least three, the full nonlinear
-    Dirichlet-to-Neumann map determines a smooth positive scalar weight for any fixed known
-    exponent p > 1 with p ≠ 2. The proof constructs smooth real solutions with nonvanishing
-    gradient near any compact set in dimension at least two, for every p > 1. It combines
-    periodic transport and quantitative nonlinear correction estimates with the second variation
-    of the energy, boundary symbols, weighted Green kernels, local metric continuation and gauge
-    rigidity. Further results give uniqueness from the flux and quadratic form at one suitable
-    boundary datum and from finitely many full Dirichlet-to-Neumann germs on a compact class of
-    weights.
+    On a smooth bounded connected domain of dimension at least three, the full weak nonlinear
+    Dirichlet-to-Neumann map determines a smooth positive scalar weight on the closure for
+    any fixed known exponent p > 1 with p ≠ 2. In dimension at least two, for every p > 1,
+    the proof constructs a smooth real solution with nonvanishing gradient near any compact
+    subset of an open set where the weight is smooth and positive. Under the uniqueness
+    hypotheses, the flux and full quadratic form at one smooth boundary datum suffice if
+    the first solution has continuous nowhere-zero gradient on the closure. For a nonempty
+    class of smooth positive weights compact in the big C^{1,α} topology, 0 < α < 1, finitely
+    many full DN germs in the big C^{2,α} topology determine the weight.
   authors:
     - "Matthew J. Colbrook"
   license: "MIT"
@@ -100,86 +100,145 @@ alignment:
       lean: "PalomarPaper.palomar_nonlinear_DN_global_uniqueness"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Full Sobolev trace data for known p > 1 with p ≠ 2 in dimension n ≥ 3 determine the weight on the closure."
+      note: >-
+        On a smooth bounded connected domain in dimension n ≥ 3, fix p > 1 with p ≠ 2. Equality
+        of the full weak nonlinear DN maps on all Sobolev trace data implies equality of the
+        smooth positive weights on the closure.
     - source: "Theorem 1.2"
       lean: "PalomarPaper.palomar_noncritical_solution"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "A noncritical solution near each compact set for n ≥ 2, p > 1 and a smooth positive weight."
+      note: >-
+        For n ≥ 2 and p > 1, each compact subset of an open set with a smooth positive weight
+        has a relatively compact open neighbourhood there supporting a smooth real solution with
+        nowhere-zero gradient.
     - source: "Theorem 1.2 Dirichlet corollary"
       lean: "PalomarPaper.palomar_smooth_noncritical_Dirichlet_datum"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "One smooth datum with a noncritical solution through the closed domain."
+      note: >-
+        For n ≥ 2 and p > 1, a smooth positive weight on the closure of a smooth bounded domain
+        admits a smooth Dirichlet datum whose solution is noncritical throughout the closure.
     - source: "Theorem 2.1"
       lean: "PalomarPaper.palomar_second_variation"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Two-sided variation of the reduced energy and the minimum over the full admissible affine space, including interior critical points."
+      note: >-
+        For n ≥ 2, p > 1 and p ≠ 2, take smooth boundary data and a smooth positive weight on a
+        smooth bounded domain. The two-sided second variation of the reduced energy is the
+        minimum over the full admissible affine space, even with interior critical points. For p
+        > 2 the result covers all smooth variations. For 1 < p < 2 it covers smooth variations
+        supported in a regular boundary patch, and all smooth variations if the gradient is
+        nonzero on the whole boundary.
     - source: "Corollary 2.2"
       lean: "PalomarPaper.palomar_boundary_symbol_in_regular_collar"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Boundary quantization and equality of all homogeneous symbol terms modulo smoothing."
+      note: >-
+        In the setting of Theorem 2.1, compare the variation form with the DN form of a smooth
+        positive definite tensor agreeing with the linearized conductivity in a regular collar.
+        Localize both arguments by the same cutoff whose boundary support lies in the regular
+        patch where the original localization equals one. The difference has a smooth kernel.
+        All homogeneous symbol terms agree on open patches where the comparison cutoff is one.
     - source: "Proposition 3.1"
       lean: "PalomarPaper.palomar_cell_periodic_kernel"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Complete kernel of the periodic cell operator."
+      note: >-
+        For p > 1 the smooth kernel of the cell operator is spanned by wolffWave and wolffSlope.
+        Every smooth solution of the homogeneous equation has the profile period.
     - source: "Proposition 3.1"
       lean: "PalomarPaper.palomar_cell_periodic_range"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Both periodic solvability conditions."
+      note: >-
+        For p > 1 and smooth forcing with the profile period, a smooth solution of that period
+        exists exactly when both weighted moments vanish.
     - source: "Proposition 3.1"
       lean: "PalomarPaper.palomar_cell_transport_complex_equivalence"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Equivalence of the coupled slow transport equations and the complex Cauchy–Riemann system."
+      note: >-
+        For n ≥ 2 and p > 1, fix smooth amplitude and phase fields and smooth forcing with the
+        profile period. Periodic cell solvability is equivalent to the complex Cauchy–Riemann
+        transport equation.
     - source: "Proposition 3.1"
       lean: "PalomarPaper.palomar_cell_transport_normalized_unique"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Normalized unique periodic cell solution."
+      note: >-
+        For these data, if the fixed amplitude and phase satisfy the transport equation, the
+        periodic cell solution is unique under the two weighted orthogonality conditions.
     - source: "Proposition 3.1"
       lean: "PalomarPaper.palomar_cell_transport_local_triple"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Local simultaneous amplitude and phase solution."
+      note: >-
+        For n ≥ 2, p > 1 and smooth forcing with the profile period, the amplitude, phase and
+        normalized periodic cell solution can be chosen together near any compact subset of the
+        open set of slow variables.
     - source: "Lemma 3.2"
       lean: "PalomarPaper.palomar_finite_approximation"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Finite approximation at all required orders."
+      note: >-
+        For n ≥ 2, p > 1 and a smooth positive weight on an open set, each integer order M ≥ 0
+        admits a finite approximation on any fixed compact subset. For sufficiently small h > 0
+        its normalized gradient is bounded away from zero and the normalized residual is
+        O(h^(M+1)) through each fixed scaled derivative order.
     - source: "Proposition 3.3"
       lean: "PalomarPaper.palomar_conjugated_right_inverse"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "A common right inverse with L² and higher Sobolev estimates."
+      note: >-
+        For n ≥ 2 and p > 1, fix the profile data and nested coordinate domains as in
+        Proposition 3.3. The smooth positive weight is defined on an open set containing the
+        image of the outer closure under the averaged inverse coordinates. For small h > 0 the
+        conjugated operators admit right inverses R_h with the stated L² bound and a gain of two
+        scaled Sobolev derivatives on the relatively compact inner domain for each integer input
+        order s ≥ 0.
     - source: "Lemma 3.4"
       lean: "PalomarPaper.palomar_quadratic_composition"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
       note: >-
-        The difference of two quadratic vector compositions is bounded in the same H^m Sobolev
-        order as the vector inputs, using their H^m and L-infinity norms. The one-derivative
-        loss in the transformed PDE occurs when a spatial derivative is subsequently applied
-        to this vector nonlinearity.
+        For n ≥ 2, integer m > n/2 and 0 < δ ≤ 1, assume the stated coefficient bounds through
+        order 2m+2 and combined L-infinity norm of the vector inputs at most δ. The difference
+        of the quadratic compositions is bounded in the same H^m order as the inputs, using
+        their H^m and L-infinity norms. The transformed PDE loses one derivative when a spatial
+        derivative is subsequently applied to the vector nonlinearity.
     - source: "Theorem 4.1"
       lean: "PalomarPaper.palomar_weighted_green_source"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Canonical weighted interior source and Green kernel."
+      note: >-
+        On a smooth bounded connected domain in dimension n ≥ 2, fix p > 1 with p ≠ 2. Take a
+        smooth positive weight on the closure and a weak solution with smooth boundary data and
+        gradient continuous on the closure. On regular components whose closures meet a chosen
+        noncritical boundary subset, a symmetric Green kernel represents the solution operator
+        for compactly supported L² sources. Each such source has a unique global form solution
+        with local H¹ representatives there.
     - source: "Theorem 5.1"
       lean: "PalomarPaper.palomar_local_metric_continuation"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Local metric continuation from matched Green data in harmonic coordinates for n ≥ 3."
+      note: >-
+        For n ≥ 3, take smooth positive definite metrics in common harmonic coordinates. On an
+        open set containing one side of a smooth graph near the origin, assume the metrics agree
+        and the local Green kernels agree on all distinct pairs. The graph passes through the
+        origin with horizontal tangent plane. The metrics then agree near the origin.
     - source: "Lemma 5.2"
       lean: "PalomarPaper.palomar_local_green_singularity_and_dilation"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Local fundamental singularity, exact metric factors and scaled derivative convergence."
+      note: >-
+        For n ≥ 2, a local Green kernel for a smooth positive definite metric near the origin
+        has a logarithmic singularity for n = 2 and the stated power singularity for n ≥ 3. For
+        every positive dilation the rescaled distribution is symmetric and satisfies both
+        point-source identities for the rescaled metric. For n ≥ 3, on each bounded set of pairs
+        a positive distance from the diagonal, the rescaled kernel and its derivatives through
+        any fixed order are uniformly bounded for all sufficiently small positive dilation
+        factors.
     - source: "Lemma 5.3"
       lean: "PalomarPaper.palomar_local_green_second_jets"
       module: "PalomarWeightedCalderon.Solution"
@@ -194,24 +253,35 @@ alignment:
       lean: "PalomarPaper.palomar_paired_green_hessians"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Paired pole-generated Hessian frames."
+      note: >-
+        Under the hypotheses of Theorem 5.1, finite combinations of Green functions with common
+        poles give paired harmonic functions agreeing locally on the known side. Their Hessians
+        at the contact point form a basis of the symmetric matrices with zero trace against the
+        inverse metric.
     - source: "Corollary 5.4"
       lean: "PalomarPaper.palomar_paired_green_coordinates"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Paired harmonic coordinates."
+      note: >-
+        For n ≥ 3, with the metric and Green kernel matching of Theorem 5.1 in arbitrary common
+        smooth coordinates, common poles give paired harmonic charts agreeing locally on the
+        known side.
     - source: "Theorem 6.1"
       lean: "PalomarPaper.palomar_flux_quadratic_global_uniqueness"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Nonlinear flux and full quadratic form at a common datum. Noncriticality for one coefficient."
+      note: >-
+        Under the domain, dimension, exponent and weight hypotheses of Theorem 1.1, equality of
+        the nonlinear flux and the full quadratic form at one common smooth datum determines the
+        weight if the first solution has continuous nowhere-zero gradient on the closure.
     - source: "Lemma 6.2"
       lean: "PalomarPaper.palomar_boundary_gauge_identity"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
       note: >-
-        For n ≥ 3 and p > 1, smooth positive weights and smooth noncritical solutions on the
-        source and target open sets solve the weak equations in their domain intersections.
+        For n ≥ 3 and p > 1, take smooth positive weights and smooth noncritical solutions
+        on the source and target open sets. The solutions satisfy the weak equations where
+        their respective open sets intersect the smooth bounded domain.
         A given smooth map sends the source open set into the target, preserves the domain
         interior, fixes the boundary patch and pulls back the target linearized metric to the
         source metric on the source open set intersected with the domain. Matching Dirichlet
@@ -232,7 +302,12 @@ alignment:
       lean: "PalomarPaper.palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "A common finite family and full C^{2,α} DN germs for a nonempty compact class in the big C^{1,α} topology."
+      note: >-
+        Under the hypotheses on the domain, dimension and exponent in Theorem 1.1, fix 0 < α < 1
+        and a nonempty class of smooth positive weights compact in the big C^{1,α} topology. A
+        fixed finite family of smooth data gives at least one uniformly noncritical solution per
+        weight. Equality of the full DN maps on open big C^{2,α} neighbourhoods of all these
+        data implies equality of the two weights in the class.
     - source: "Theorem 4.2"
       lean: "PalomarPaper.palomar_normal_jet_green_comparison"
       module: "PalomarWeightedCalderon.Solution"
@@ -251,18 +326,23 @@ alignment:
       lean: "PalomarPaper.palomar_literal_conjugated_correction_ball_bounds"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "The stated operator estimates imply the quantitative contraction bounds on the same ball."
+      note: >-
+        Under the stated operator norm, smallness and quadratic difference assumptions, the
+        correction map preserves the specified closed ball and has Lipschitz constant at most
+        1/2 there.
     - source: "Section 3, construction of the nonlinear correction"
       lean: "PalomarPaper.palomar_closed_finite_nonlinear_corrections"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
       note: >-
-        The construction gives a C² correction and a smooth interior wave solving the original
-        equation. On the transformed closure, both the normalized correction gradient
-        r e₀ + h grad r and its image under the adjoint coordinate Jacobian are bounded by
-        C h^(M-d/2). The physical gradient difference from the finite approximation has the
-        additional factor exp(y₀/h)/h. The physical wave has the separate gradient lower bound
-        exp(y₀/h)/(8h) there.
+        For d ≥ 2, p > 1, a globally smooth log-weight and the stated nested domains and Sobolev
+        orders, take any real M > 1 + d/2. There is an integer profile order J ≥ M such that for
+        sufficiently small h > 0 the construction gives a globally C² correction and a smooth
+        interior wave solving the original equation. On the transformed closure, both the
+        normalized correction gradient r e₀ + h grad r and its image under the adjoint
+        coordinate Jacobian are bounded by C h^(M-d/2). The physical gradient difference from
+        the finite approximation carries the additional factor exp(y₀/h)/h. The physical wave
+        has the separate gradient lower bound exp(y₀/h)/(8h) there.
     - source: "Introduction"
       lean: "PalomarPaper.palomar_one_dimensional_DN_integral_dependence"
       module: "PalomarWeightedCalderon.Interval"
