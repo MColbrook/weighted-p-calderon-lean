@@ -42,18 +42,22 @@ Every declaration below is in the namespace `PalomarPaper` and is proved in [Sol
 | Proposition 3.3 | A real conjugated right inverse on nested coordinate domains, with $C/(h\sqrt{K_c})$ $L^2$ control and interior $H_h^s\to H_h^{s+2}$ control of order $h^{-1}$. | `palomar_conjugated_right_inverse` |
 | Lemma 3.4 | Quadratic composition difference estimate in the same $H^m$ order as the vector inputs on $\mathbb R^n$, for $n\ge2$ and integer $m>n/2$, $0<\delta\le1$, smooth coefficients with derivative bounds through order $2m+2$, and vector inputs whose combined $L^\infty$ norm is at most $\delta$. | `palomar_quadratic_composition` |
 | Theorem 4.1 | Compactly supported $L^2$ sources on boundary-accessible regular components determine unique global form elements, local $H^1$ representatives and symmetric Green kernels with both source identities. | `palomar_weighted_green_source` |
-| Theorem 4.2 | Equal bounded boundary quadratic forms and matching original inward normal metric jets give a common exterior collar, equal exterior source responses and equal extended Green kernels there. | `palomar_normal_jet_green_comparison` |
+| Theorem 4.2 | In dimension $n\ge3$, for $p>1$, $p\ne2$, a common full weighted variational boundary form for both backgrounds, the regularity assumptions detailed below and matching original inward normal metric jets give a common exterior collar, identified source responses and Green kernels agreeing at corresponding exterior points off the diagonal. | `palomar_normal_jet_green_comparison` |
 | Theorem 5.1 | In dimension $n\ge3$, smooth positive definite metrics in common harmonic coordinates continue across a smooth interface when the metrics and their two-variable local Green kernels agree on the known side. | `palomar_local_metric_continuation` |
 | Lemma 5.2 | Local Green singularity, smooth difference from a local Dirichlet kernel, and the exact dilation law. Uniform separated rescaled derivative bounds use $n\ge3$. | `palomar_local_green_singularity_and_dilation` |
 | Lemma 5.3 | In dimension $n\ge2$, under the connectedness and nested ball hypotheses detailed below, poles in a nonempty open set separated from the observation point span exactly the admissible second jets. Finitely many poles suffice. | `palomar_local_green_second_jets` |
 | Corollary 5.4 | Matched local Green functions give paired harmonic Hessian frames and paired harmonic coordinates under the continuation hypotheses. | `palomar_paired_green_hessians`<br>`palomar_paired_green_coordinates` |
 | Theorem 6.1 | Uniqueness from one nonlinear flux and the full quadratic form, with noncriticality assumed for one background. | `palomar_flux_quadratic_global_uniqueness` |
-| Lemma 6.2 | Local gauge removal at a boundary patch with matching Dirichlet/flux data, and at the closure of an open overlap where the fields already agree. | `palomar_boundary_gauge_identity`<br>`palomar_overlap_gauge_identity` |
+| Lemma 6.2 | In dimension $n\ge3$, for $p>1$, local rigidity of a given smooth map pulling back the target linearized metric to the source metric, for smooth positive weights and smooth noncritical solutions. The boundary and overlap versions have the additional hypotheses detailed below. | `palomar_boundary_gauge_identity`<br>`palomar_overlap_gauge_identity` |
 | Corollary 6.3 | A finite family of noncritical backgrounds with a uniform gradient floor for a compact coefficient class, and uniqueness from full big-Hölder DN germs. | `palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness` |
 
 The argument proceeds from the noncritical construction and second variation through boundary symbols, accessible Green kernels, metric continuation and gauge removal. Proposition 3.1 includes the coupled Cauchy–Riemann transport equation, with the weighted moments and the factor $-1/(\pi p)$ fixed by the chosen profile normalization.
 
 In Lemma 3.4, write $Q_C$ for Lean's `quadraticReaction`. The difference $Q_C(U)-Q_C(V)$ belongs to $H^m(\mathbb R^n;\mathbb R^n)$, the same Sobolev space as the vector inputs $U$ and $V$. Its tame bound combines their $H^m$ and $L^\infty$ norms. The one-derivative loss in the transformed PDE occurs in the separate step of applying a spatial derivative to this vector nonlinearity, giving an $H^{m-1}$ estimate.
+
+For Theorem 4.2, let $\Omega$ be a smooth bounded domain in dimension $n\ge3$, with $p>1$, $p\ne2$. The weights $\gamma_1,\gamma_2$ are smooth on a neighbourhood of $\overline\Omega$ and strictly positive on $\overline\Omega$. Lean uses background vector fields $a_i$ (the gradients $\nabla u_i$ in applications). Each $a_i$ is continuous on $\overline\Omega$, nonzero at every point of $\partial\Omega$, and smooth on its own boundary-accessible regular region. This region, `boundaryJoinedRegular`, is the union of connected components of $\Omega\cap\{a_i\ne0\}$ whose closures meet $\partial\Omega$.
+
+The same form $B$ must satisfy `IsWeightedBoundaryForm` for both $(\gamma_i,a_i)$ with localization factor $\eta\equiv1$. This identifies $B$ with each background's full weighted variational boundary form: it is a bounded symmetric nonnegative $H^{1/2}$ boundary form whose quadratic values on all smooth boundary variations are the corresponding weighted variational costs. A chosen `OriginalInwardNormalFamily` must also satisfy `OriginalFamilyNormalJetsMatch`, matching the inward normal metric jets at every order. Under these assumptions the theorem constructs a common exterior collar and identifies the full coupled source responses. Its Green kernels extend into the respective boundary-accessible regular regions and agree off the diagonal at corresponding exterior point pairs. Smoothness on those interior regular regions is a separate hypothesis in addition to the collar jet data.
 
 For Lemma 5.3, the ambient set $S\subset\mathbb R^n$ is open and connected, the metric is smooth and positive definite on $S$, and the kernel and distribution satisfy the stated `MetricGreenData` hypotheses. There are centers $c_{\mathrm{in}},c_{\mathrm{out}}$ and radii $r,R>0$ such that
 $$
@@ -62,6 +66,15 @@ $$
 \overline{B(c_{\mathrm{out}},R)}\subset S.
 $$
 The observation point $P$ lies in $B(c_{\mathrm{in}},r)$. The pole set $U$ is nonempty and open, satisfies $U\subset B(c_{\mathrm{in}},r)$, and has $P\notin\overline U$. Thus both the observation point and all poles are in this common inner ball, compactly nested inside the outer ball in $S$. These are the local geometry and separation assumptions of the selected theorem.
+
+Both versions of Lemma 6.2 assume $n\ge3$, $p>1$, open source and target sets $U_s,U_t$, smooth strictly positive weights $\gamma_s,\gamma_t$ and smooth solutions $u_s,u_t$ with nonvanishing gradients on their respective open sets. They start with a given smooth map $F$ sending $U_s$ into $U_t$. Write $g_i=\texttt{linearizedMetric}(p,\gamma_i,\nabla u_i)$. On the region specified for each version, the required metric pullback identity is
+$$
+g_s(x)=DF(x)^{\mathsf T}\,g_t(F(x))\,DF(x).
+$$
+
+In the boundary version, the weak equations hold on $U_s\cap\Omega$ and $U_t\cap\Omega$ for a smooth bounded domain $\Omega$. The map sends $U_s\cap\Omega$ into $\Omega$, fixes $U_s\cap\partial\Omega$ pointwise, and satisfies the metric pullback identity throughout $U_s\cap\Omega$. The original Dirichlet values and outward nonlinear normal fluxes agree on $U_s\cap\partial\Omega$. For every $P\in U_s\cap\partial\Omega$, the conclusion gives an open neighbourhood $W\subset U_s$ of $P$ such that $W\cap\Omega$ is connected and $F=\mathrm{id}$, $u_s=u_t$ and $\gamma_s=\gamma_t$ hold on $W\cap\Omega$.
+
+In the overlap version, the weak equations hold throughout $U_s$ and $U_t$, and the metric pullback identity holds throughout $U_s$. There is an open set $O\subset U_s$ on which $F=\mathrm{id}$ and $u_s=u_t$. The contact point must satisfy $P\in U_s\cap\overline O$. The conclusion gives a ball $B(P,r)\subset U_s$, $r>0$, on which $F=\mathrm{id}$, $u_s=u_t$ and $\gamma_s=\gamma_t$.
 
 ## The interval assertion
 

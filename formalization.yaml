@@ -209,12 +209,25 @@ alignment:
       lean: "PalomarPaper.palomar_boundary_gauge_identity"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Gauge rigidity at a boundary patch."
+      note: >-
+        For n ≥ 3 and p > 1, smooth positive weights and smooth noncritical solutions on the
+        source and target open sets solve the weak equations in their domain intersections.
+        A given smooth map sends the source open set into the target, preserves the domain
+        interior, fixes the boundary patch and pulls back the target linearized metric to the
+        source metric on the source open set intersected with the domain. Matching Dirichlet
+        values and outward nonlinear normal fluxes on the patch give local identity of the map
+        and equality of the solutions and weights inside the domain near each patch point.
     - source: "Lemma 6.2"
       lean: "PalomarPaper.palomar_overlap_gauge_identity"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Gauge rigidity at the closure of an open overlap."
+      note: >-
+        For n ≥ 3 and p > 1, smooth positive weights and smooth noncritical weak solutions are
+        given on source and target open sets. A smooth map into the target pulls back its
+        linearized metric to the source metric throughout the source open set. If the map
+        is the identity and the solutions agree on an open overlap O in the source, then
+        near any point in the source open set intersected with the closure of O the map is
+        the identity and both the solutions and weights agree on a ball in the source.
     - source: "Corollary 6.3"
       lean: "PalomarPaper.palomar_finite_noncritical_backgrounds_and_full_C2_DN_germ_uniqueness"
       module: "PalomarWeightedCalderon.Solution"
@@ -224,7 +237,15 @@ alignment:
       lean: "PalomarPaper.palomar_normal_jet_green_comparison"
       module: "PalomarWeightedCalderon.Solution"
       status: "proved"
-      note: "Original inward normal jets, common exterior collar, full coupled inverse and the same Green source response."
+      note: >-
+        For n ≥ 3, p > 1 and p ≠ 2, the weights are smooth near the closed domain and positive
+        on it. Background vector fields are continuous on the closed domain, nonzero on the
+        entire boundary and smooth on their respective boundary-accessible regular regions.
+        The same full weighted variational boundary form (localization factor one) must
+        represent both backgrounds. Matching inward normal metric jets in a chosen original
+        normal family then give a common exterior collar, identified full coupled source
+        responses and Green kernels extending to those regular regions and agreeing at
+        corresponding exterior point pairs off the diagonal.
     - source: "Section 3, correction map and ball estimates"
       lean: "PalomarPaper.palomar_literal_conjugated_correction_ball_bounds"
       module: "PalomarWeightedCalderon.Solution"
